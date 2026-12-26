@@ -51,7 +51,7 @@ func (h *TodoHandler) CreateTodo(w http.ResponseWriter, r *http.Request) {
 	if req.Status == "" {
 		req.Status = "pending"
 	}
-
+	// for showing status we have to make enums of todo-status
 	if req.Status != "pending" &&
 		req.Status != "in_progress" &&
 		req.Status != "completed" {

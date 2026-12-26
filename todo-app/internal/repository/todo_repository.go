@@ -53,7 +53,7 @@ func (r *TodoRepository) CreateTodo(
 func (r *TodoRepository) GetTodos(
 	ctx context.Context,
 ) ([]models.Todo, error) {
-
+// don't use coalesce function
 	query := `
 		SELECT id, title, COALESCE(description, ''), status, created_at, updated_at
 		FROM todos
@@ -174,7 +174,7 @@ func (r *TodoRepository) DeleteTodo(
 ) error {
 
 	query := `DELETE FROM todos WHERE id = $1`
-
+// here we have to make sure that the id is not null
 	result, err := r.DB.Exec(ctx, query, id)
 	if err != nil {
 		return fmt.Errorf("failed to delete todo: %w", err)
