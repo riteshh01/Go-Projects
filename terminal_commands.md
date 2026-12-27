@@ -145,3 +145,8 @@
 | DOWN ARROW                           | Next command                     |
 | CMD + K                              | Clear terminal screen            |
 +--------------------------------------+----------------------------------+
+
+
+migrate -path ./migrations \
+-database "postgres://YOUR_USER:YOUR_PASSWORD@localhost:5432/movie_db?sslmode=disable" \
+up
