@@ -147,6 +147,30 @@
 +--------------------------------------+----------------------------------+
 
 
-migrate -path ./migrations \
--database "postgres://YOUR_USER:YOUR_PASSWORD@localhost:5432/movie_db?sslmode=disable" \
-up
+Your development roadmap
+1. Completed
+    Database and migrations
+   - Created movie_db.
+   - Created movies, watchlist, reviews.
+   - Successfully executed migration using golang-migrate.
+2. Next step
+    Configuration and database connection
+   - Create .env configuration.
+   - Load environment variables using godotenv.
+   - Connect PostgreSQL using pgxpool.
+   - Verify connection using Ping().
+3. Models and DTOs
+   - Movie, Watchlist, Review models.
+   - Separate request and response DTOs.
+4. Repository layer
+   - Write PostgreSQL queries.
+   - Implement Create, Get, Update and Delete operations.
+5. Handlers and routes
+   - Handle HTTP requests.
+   - Decode JSON.
+   - Validate inputs.
+   - Return appropriate HTTP status codes.
+6. Middleware and testing
+   - Request logging.
+   - Error handling.
+   - Test APIs using Postman or curl.
