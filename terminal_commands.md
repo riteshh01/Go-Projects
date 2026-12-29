@@ -4,15 +4,15 @@
 | psql                                 | Connect to PostgreSQL            |
 | psql -d postgres                     | Connect to postgres database     |
 | psql -U riteshpatel -d postgres      | Connect with username            |
-| \l                                   | List all databases                |
-| \du                                  | List all users/roles              |
-| \c movie_db                          | Connect to movie_db               |
+| \l                                   | List all databases               |
+| \du                                  | List all users/roles             |
+| \c movie_db                          | Connect to movie_db              |
 | \conninfo                            | Show current connection          |
-| \dt                                  | List all tables                   |
+| \dt                                  | List all tables                  |
 | \d movies                            | Show movies table structure      |
-| \dn                                  | List all schemas                  |
-| \q                                   | Exit PostgreSQL                   |
-| \?                                   | Show psql commands                |
+| \dn                                  | List all schemas                 |
+| \q                                   | Exit PostgreSQL                  |
+| \?                                   | Show psql commands               |
 +--------------------------------------+----------------------------------+
 
 +----------------------------------------------------------+--------------------------+

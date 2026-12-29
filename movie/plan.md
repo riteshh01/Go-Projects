@@ -20,15 +20,6 @@ CREATE TABLE movies (
     CONSTRAINT check_duration CHECK (duration > 0)
 );
 
-CREATE TABLE watchlist (
-    id BIGSERIAL PRIMARY KEY,
-    movie_id BIGINT NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
-    watched BOOLEAN NOT NULL DEFAULT FALSE,
-    added_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT unique_watchlist_movie UNIQUE(movie_id)
-);
-
 CREATE TABLE reviews (
     id BIGSERIAL PRIMARY KEY,
     movie_id BIGINT NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
@@ -40,3 +31,26 @@ CREATE TABLE reviews (
 
     CONSTRAINT check_rating CHECK (rating >= 0 AND rating <= 5)
 );
+
+CREATE TABLE watchlists (
+    id BIGSERIAL PK,
+    name VARCHAR(255),
+    description TEXT, 
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+
+
+CREATE TABLE watchlist_movies (
+    id BIGSERIAL PK,
+
+    watchlist_id BIGINT NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
+    movie_id BIGINT NOT NULL REFERENCES movies(id) ON DELETE CASCADE,
+    
+    watched BOOLEAN NOT NULL DEFAULT FALSE,
+    added_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT unique_watchlist_movie UNIQUE (watchlist_id, movie_id)
+)
+
+
+Junction table relationship store karti hai, aur composite UNIQUE ensure karta hai ki same relationship duplicate na ho.
