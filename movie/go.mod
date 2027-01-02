@@ -5,6 +5,7 @@ go 1.27.4
 require (
 	github.com/jackc/pgx/v5 v5.14.1
 	github.com/joho/godotenv v1.5.1
+	github.com/shopspring/decimal v1.6.0
 )
 
 require (

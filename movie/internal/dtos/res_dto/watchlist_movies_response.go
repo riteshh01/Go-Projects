@@ -1,5 +1,9 @@
 package res_dto
 
+import (
+	"time"
+)
+
 type WatchListMovieResponse struct {
 	ID int64 `json:"id"`
 	WatchlistId int64 `json:"watchlist_id"`

@@ -54,3 +54,6 @@ CREATE TABLE watchlist_movies (
 
 
 Junction table relationship store karti hai, aur composite UNIQUE ensure karta hai ki same relationship duplicate na ho.
+
+
+first routers => handlers => service layer(business logic) => respository layer => 
